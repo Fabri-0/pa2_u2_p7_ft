@@ -18,28 +18,20 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     @Inject
     private EntityManager entityManager;
 
+    // ==================== CREATE - JPA ====================
     @Override
     public void create(Pedido pedido) {
         this.entityManager.persist(pedido);
     }
 
+    // ===================== READ - JPA =====================
     @Override
     public Optional<Pedido> read(Integer id) {
         Pedido pedido = this.entityManager.find(Pedido.class, id);
         return Optional.ofNullable(pedido);
     }
 
-    @Override
-    public void update(Pedido pedido) {
-        this.entityManager.merge(pedido);
-    }
-
-    @Override
-    public void delete(Integer id) {
-        Optional<Pedido> pedido = this.read(id);
-        pedido.ifPresent(this.entityManager::remove);
-    }
-
+    // ==================== READ - JPQL =====================
     @Override
     public Optional<Pedido> readByNumber(String numero) {
         TypedQuery<Pedido> query = this.entityManager
@@ -55,6 +47,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return query.getResultList();
     }
 
+    // ================ READ - NATIVE QUERY =================
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myQuery = this.entityManager.createNativeQuery(
@@ -73,4 +66,17 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return (List<Pedido>) myQuery.getResultList();
     }
 
+    // ==================== UPDATE - JPA ====================
+    @Override
+    public void update(Pedido pedido) {
+        this.entityManager.merge(pedido);
+    }
+
+    // ==================== DELETE - JPA ====================
+    @Override
+    public void delete(Integer id) {
+        Optional<Pedido> pedido = this.read(id);
+        pedido.ifPresent(this.entityManager::remove);
+    }
+    
 }

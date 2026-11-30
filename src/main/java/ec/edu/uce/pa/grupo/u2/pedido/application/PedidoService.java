@@ -16,14 +16,17 @@ public class PedidoService {
     @Inject
     private PedidoRepository pedidoRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(Pedido pedido) {
         this.pedidoRepository.create(pedido);
     }
 
+    // ===================== READ - JPA =====================
     public Optional<Pedido> buscarPorId(Integer id) {
         return this.pedidoRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.pedidoRepository.readByNumber(numero);
     }
@@ -32,20 +35,23 @@ public class PedidoService {
         return this.pedidoRepository.readAll();
     }
 
-    public void actualizar(Pedido pedido) {
-        this.pedidoRepository.update(pedido);
-    }
-
-    public void eliminar(Integer id) {
-        this.pedidoRepository.delete(id);
-    }
-
+    // ================ READ - NATIVE QUERY =================
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pedidoRepository.readByNumberNative(numero);
     }
 
     public List<Pedido> listarTodoNative() {
         return this.pedidoRepository.readAllNative();
+    }
+
+    // ==================== UPDATE - JPA ====================
+    public void actualizar(Pedido pedido) {
+        this.pedidoRepository.update(pedido);
+    }
+
+    // ==================== DELETE - JPA ====================
+    public void eliminar(Integer id) {
+        this.pedidoRepository.delete(id);
     }
 
 }

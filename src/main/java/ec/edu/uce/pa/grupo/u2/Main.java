@@ -49,38 +49,36 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
+        // Crear pedido completo con detalles, envío, pago, producto y cliente
+/*         Pedido ped = new Pedido();
+        ped.setFecha(LocalDateTime.now());
+        ped.setNumero("2002");
+        ped.setPrecio(150.0);
+        ped.setNumero("PED-0001");
+        ped.setProducto("Jabon");
+       
+        this.pedidoService.guardar(ped); */
 
-        // Prueba de "Cliente"
-        // CREATE
-        Cliente cliente = new Cliente();
-        cliente.setNombre("Fabricio");
-        cliente.setApellido("Topon");
-        cliente.setEmail("fabri@gmail.com");
-        cliente.setTelefono("0987654999");
+        // ==================== READ - JPQL =====================
 
-        this.clienteService.guardar(cliente);
-
-        // LISTAR TODO
+        // Listar todos
         List<Pedido> pedido = this.pedidoService.listarTodo();
-        pedido.forEach(System.out :: println);
+        pedido.forEach(System.out::println);
 
-        // LISTAR POR NUMERO NATIVE
+        // ================ READ - NATIVE QUERY =================
+
+        // Buscar por número
         Optional<Pedido> pedidoNat = this.pedidoService.buscarPorNumeroNative("PED-0001");
-        
+
         if (pedidoNat.isPresent()) {
             System.out.println("Pedido encontrado: " + pedidoNat.get());
         } else {
             System.out.println("Pedido no encontrado");
         }
-        
-        // LISTAR TODOS NATIVE
+
+        // Listar todos
         List<Pedido> listPedidoNat = this.pedidoService.listarTodoNative();
         listPedidoNat.forEach(System.out::println);
-
-
-       
-
-        
 
         return 0;
     }
