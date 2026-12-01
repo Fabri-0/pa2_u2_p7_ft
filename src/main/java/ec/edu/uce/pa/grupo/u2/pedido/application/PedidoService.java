@@ -52,6 +52,15 @@ public class PedidoService {
     public Optional<Pedido> buscarPorProductoNamed(String producto) {
         return this.pedidoRepository.readByProductNamed(producto);
     }
+    
+    // ================= READ - NAMED NATIVE QUERY ================
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pedidoRepository.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pedidoRepository.readByProductNamedNative(producto);
+    }
 
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pedido pedido) {

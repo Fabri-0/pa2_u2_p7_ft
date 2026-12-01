@@ -3,13 +3,12 @@ package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.Query;
-
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -90,6 +89,35 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         if (!query.getResultList().isEmpty()) {
             pedido = query.getResultList().get(0);
         }
+        return Optional.ofNullable(pedido);
+    }
+
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery(
+                "Pedido.buscarPorNumeroNamedNative", Pedido.class);
+        miQuery.setParameter("numero", numero);
+
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery(
+                "Pedido.buscarPorProductoNamedNative", Pedido.class);
+        miQuery.setParameter("producto", producto);
+
+        Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+
         return Optional.ofNullable(pedido);
     }
 
