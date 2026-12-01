@@ -23,6 +23,11 @@ public interface PedidoRepository {
 
     public List<Pedido> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    public Optional<Pedido> readByProductNamed(String producto);
+
     // ==================== UPDATE - JPA ====================
     public void update(Pedido pedido);
 

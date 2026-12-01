@@ -49,38 +49,24 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        // Crear pedido completo con detalles, envío, pago, producto y cliente
-/*         Pedido ped = new Pedido();
-        ped.setFecha(LocalDateTime.now());
-        ped.setNumero("2002");
-        ped.setPrecio(150.0);
-        ped.setNumero("PED-0001");
-        ped.setProducto("Jabon");
-       
-        this.pedidoService.guardar(ped); */
+    // ================= READ - NAMED QUERY ================
+    
+         Optional<Pedido> pedido = this.pedidoService.buscarPorNumeroNamed("PROD-001");
+        
+         if (pedido.isPresent()) {
+             System.out.println("Pedido encontrado: " + pedido.get());
+         } else {
+             System.out.println("Pedido no encontrado");
+         }
 
-        // ==================== READ - JPQL =====================
+         Optional<Pedido> pedido2 = this.pedidoService.buscarPorProductoNamed("JAMON");
+         if (pedido2.isPresent()) {
+             System.out.println("Pedido encontrado: " + pedido2.get());
+         } else {
+             System.out.println("Pedido no encontrado");
+         }
 
-        // Listar todos
-        List<Pedido> pedido = this.pedidoService.listarTodo();
-        pedido.forEach(System.out::println);
-
-        // ================ READ - NATIVE QUERY =================
-
-        // Buscar por número
-        Optional<Pedido> pedidoNat = this.pedidoService.buscarPorNumeroNative("PED-0001");
-
-        if (pedidoNat.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedidoNat.get());
-        } else {
-            System.out.println("Pedido no encontrado");
-        }
-
-        // Listar todos
-        List<Pedido> listPedidoNat = this.pedidoService.listarTodoNative();
-        listPedidoNat.forEach(System.out::println);
-
-        return 0;
+         return 0;
     }
 
 }

@@ -37,12 +37,16 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         TypedQuery<Pedido> query = this.entityManager
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return Optional.ofNullable(query.getSingleResult());
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
     }
 
     @Override
     public List<Pedido> readAll() {
-        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class);
+        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Vehiculo p", Pedido.class);
 
         return query.getResultList();
     }
@@ -66,6 +70,29 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return (List<Pedido>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        query.setParameter("numero", numero);
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamed(String producto) {
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+        query.setParameter("producto", producto);
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Pedido pedido) {
@@ -78,5 +105,5 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         Optional<Pedido> pedido = this.read(id);
         pedido.ifPresent(this.entityManager::remove);
     }
-    
+
 }
