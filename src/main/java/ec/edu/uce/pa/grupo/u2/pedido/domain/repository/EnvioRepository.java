@@ -18,6 +18,11 @@ public interface EnvioRepository {
 
     public List<Envio> readAll();
 
+    // ================= READ - NATIVE QUERY ================
+    public Optional<Envio> readByGuideNumberNative(String numeroGuia);
+
+    public List<Envio> readAllNative();
+
     // ==================== UPDATE - JPA ====================
     public void update(Envio envio);
 

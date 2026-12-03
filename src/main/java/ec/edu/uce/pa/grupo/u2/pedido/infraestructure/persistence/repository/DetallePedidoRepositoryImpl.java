@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -47,6 +48,26 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
         TypedQuery<DetallePedido> query = this.entityManager
                 .createQuery("SELECT d FROM DetallePedido d", DetallePedido.class);
         return query.getResultList();
+    }
+
+    // ================ READ - NATIVE QUERY =================
+    @Override
+    public Optional<DetallePedido> readByCantidadNative(Integer cantidad) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalles_pedido d WHERE d.detp_cantidad = :cantidad", DetallePedido.class);
+        myQuery.setParameter("cantidad", cantidad);
+        DetallePedido detallePedido = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            detallePedido = (DetallePedido) myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public List<DetallePedido> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalles_pedido", DetallePedido.class);
+        return (List<DetallePedido>) myQuery.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

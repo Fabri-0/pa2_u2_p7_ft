@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -47,6 +48,26 @@ public class PagoRepositoryImpl implements PagoRepository {
         TypedQuery<Pago> query = this.entityManager
                 .createQuery("SELECT p FROM Pago p", Pago.class);
         return query.getResultList();
+    }
+
+    // ================ READ - NATIVE QUERY =================
+    @Override
+    public Optional<Pago> readByEstadoNative(String estado) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pagos p WHERE p.pago_estado = :estado", Pago.class);
+        myQuery.setParameter("estado", estado);
+        Pago pago = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            pago = (Pago) myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public List<Pago> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pagos", Pago.class);
+        return (List<Pago>) myQuery.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

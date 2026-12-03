@@ -18,6 +18,11 @@ public interface DetallePedidoRepository {
 
     public List<DetallePedido> readAll();
 
+    // ================= READ - NATIVE QUERY ================
+    public Optional<DetallePedido> readByCantidadNative(Integer cantidad);
+
+    public List<DetallePedido> readAllNative();
+
     // ==================== UPDATE - JPA ====================
     public void update(DetallePedido detallePedido);
 

@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -47,6 +48,26 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         TypedQuery<Cliente> query = this.entityManager
                 .createQuery("SELECT c FROM Cliente c", Cliente.class);
         return query.getResultList();
+    }
+
+    // ================ READ - NATIVE QUERY =================
+    @Override
+    public Optional<Cliente> readByEmailNative(String email) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c WHERE c.clie_email = :email", Cliente.class);
+        myQuery.setParameter("email", email);
+        Cliente cliente = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            cliente = (Cliente) myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes", Cliente.class);
+        return (List<Cliente>) myQuery.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

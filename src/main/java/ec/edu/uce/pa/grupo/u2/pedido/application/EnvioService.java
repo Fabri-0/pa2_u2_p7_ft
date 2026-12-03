@@ -35,6 +35,15 @@ public class EnvioService {
         return this.envioRepository.readAll();
     }
 
+    // ================ READ - NATIVE QUERY =================
+    public Optional<Envio> buscarPorNumeroGuiaNative(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberNative(numeroGuia);
+    }
+
+    public List<Envio> listarTodoNative() {
+        return this.envioRepository.readAllNative();
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);

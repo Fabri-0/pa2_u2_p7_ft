@@ -35,6 +35,15 @@ public class PagoService {
         return this.pagoRepository.readAll();
     }
 
+    // ================ READ - NATIVE QUERY =================
+    public Optional<Pago> buscarPorEstadoNative(String estado) {
+        return this.pagoRepository.readByEstadoNative(estado);
+    }
+
+    public List<Pago> listarTodoNative() {
+        return this.pagoRepository.readAllNative();
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);

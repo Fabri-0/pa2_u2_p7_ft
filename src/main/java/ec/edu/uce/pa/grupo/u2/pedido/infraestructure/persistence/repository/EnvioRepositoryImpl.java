@@ -8,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -47,6 +48,26 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         TypedQuery<Envio> query = this.entityManager
                 .createQuery("SELECT e FROM Envio e", Envio.class);
         return query.getResultList();
+    }
+
+    // ================ READ - NATIVE QUERY =================
+    @Override
+    public Optional<Envio> readByGuideNumberNative(String numeroGuia) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM envios e WHERE e.env_numero_guia = :numeroGuia", Envio.class);
+        myQuery.setParameter("numeroGuia", numeroGuia);
+        Envio envio = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            envio = (Envio) myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public List<Envio> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM envios", Envio.class);
+        return (List<Envio>) myQuery.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

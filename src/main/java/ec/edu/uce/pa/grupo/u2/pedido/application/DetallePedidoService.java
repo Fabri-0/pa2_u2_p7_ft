@@ -35,6 +35,15 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readAll();
     }
 
+    // ================ READ - NATIVE QUERY =================
+    public Optional<DetallePedido> buscarPorCantidadNative(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidadNative(cantidad);
+    }
+
+    public List<DetallePedido> listarTodoNative() {
+        return this.detallePedidoRepository.readAllNative();
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);

@@ -18,6 +18,11 @@ public interface ClienteRepository {
 
     public List<Cliente> readAll();
 
+    // ================= READ - NATIVE QUERY ================
+    public Optional<Cliente> readByEmailNative(String email);
+
+    public List<Cliente> readAllNative();
+
     // ==================== UPDATE - JPA ====================
     public void update(Cliente cliente);
 
