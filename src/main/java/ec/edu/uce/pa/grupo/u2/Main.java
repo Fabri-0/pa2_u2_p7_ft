@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.grupo.u2;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.ClienteService;
@@ -8,7 +10,11 @@ import ec.edu.uce.pa.grupo.u2.pedido.application.EnvioService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.PagoService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.PedidoService;
 import ec.edu.uce.pa.grupo.u2.pedido.application.ProductoService;
-import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pedido;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pago;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -42,20 +48,109 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        // ================= READ - NAMED NATIVE QUERY ================
-        Optional<Pedido> pedido1 = this.pedidoService.buscarPorNumeroNamedNative("PROD-001");
-        if (pedido1.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedido1.get());
+        // ================= CLIENTE - JPQL ================
+        Cliente cliente1 = new Cliente();
+        cliente1.setNombre("Fabricio");
+        cliente1.setApellido("Topon");
+        cliente1.setEmail("fabricio@gmail.com");
+        cliente1.setTelefono("0987654999");
+        this.clienteService.guardar(cliente1);
+
+        Cliente cliente2 = new Cliente();
+        cliente2.setNombre("Emily");
+        cliente2.setApellido("Paucar");
+        cliente2.setEmail("emily@gmail.com");
+        cliente2.setTelefono("0994128756");
+        this.clienteService.guardar(cliente2);
+
+        Cliente cliente3 = new Cliente();
+        cliente3.setNombre("Hugo");
+        cliente3.setApellido("Topon");
+        cliente3.setEmail("hugo@gmail.com");
+        cliente3.setTelefono("0983412098");
+        this.clienteService.guardar(cliente3);
+
+        Optional<Cliente> clienteEncontrado = this.clienteService.buscarPorEmail("fabricio@gmail.com");
+        if (clienteEncontrado.isPresent()) {
+            System.out.println("Cliente encontrado: " + clienteEncontrado.get());
         } else {
-            System.out.println("Pedido no encontrado");
+            System.out.println("Cliente no encontrado");
         }
 
-        Optional<Pedido> pedido2 = this.pedidoService.buscarPorProductoNamedNative("QUESO");
-        if (pedido2.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedido2.get());
+        List<Cliente> clientes = this.clienteService.listarTodo();
+        clientes.forEach(System.out::println);
+
+        // ================= DETALLE PEDIDO - JPQL ================
+        DetallePedido detallePedido = new DetallePedido();
+        detallePedido.setCantidad(5);
+        detallePedido.setPrecioUnitario(12.50);
+        detallePedido.setDescuento(2.50);
+        detallePedido.setSubtotal(60.00);
+        this.detallePedidoService.guardar(detallePedido);
+
+        Optional<DetallePedido> detalleEncontrado = this.detallePedidoService.buscarPorCantidad(5);
+        if (detalleEncontrado.isPresent()) {
+            System.out.println("DetallePedido encontrado: " + detalleEncontrado.get());
         } else {
-            System.out.println("Pedido no encontrado");
+            System.out.println("DetallePedido no encontrado");
         }
+
+        List<DetallePedido> detalles = this.detallePedidoService.listarTodo();
+        detalles.forEach(System.out::println);
+
+        // ================= PRODUCTO - JPQL ================
+        Producto producto = new Producto();
+        producto.setNombre("Play Station 5 PRO");
+        producto.setDescripcion("Play Station 5 PRO - 512GB SSD");
+        producto.setPrecio(1200.0);
+        producto.setStock(10);
+        this.productoService.guardar(producto);
+
+        Optional<Producto> productoEncontrado = this.productoService.buscarPorNombre("Play Station 5 PRO");
+        if (productoEncontrado.isPresent()) {
+            System.out.println("Producto encontrado: " + productoEncontrado.get());
+        } else {
+            System.out.println("Producto no encontrado");
+        }
+
+        List<Producto> productos = this.productoService.listarTodo();
+        productos.forEach(System.out::println);
+
+        // ================= PAGO - JPQL ================
+        Pago pago = new Pago();
+        pago.setMonto(150.75);
+        pago.setMetodoPago("Tarjeta de Crédito");
+        pago.setFechaPago(LocalDateTime.now());
+        pago.setEstado("Completado");
+        this.pagoService.guardar(pago);
+
+        Optional<Pago> pagoEncontrado = this.pagoService.buscarPorEstado("Completado");
+        if (pagoEncontrado.isPresent()) {
+            System.out.println("Pago encontrado: " + pagoEncontrado.get());
+        } else {
+            System.out.println("Pago no encontrado");
+        }
+
+        List<Pago> pagos = this.pagoService.listarTodo();
+        pagos.forEach(System.out::println);
+
+        // ================= ENVIO - JPQL ================
+        Envio envio = new Envio();
+        envio.setDireccion("Av. Amazonas y Naciones Unidas");
+        envio.setCiudad("Quito");
+        envio.setCodigoPostal("170507");
+        envio.setNumeroGuia("GUIA-12345");
+        this.envioService.guardar(envio);
+
+        Optional<Envio> envioEncontrado = this.envioService.buscarPorNumeroGuia("GUIA-12345");
+        if (envioEncontrado.isPresent()) {
+            System.out.println("Envio encontrado: " + envioEncontrado.get());
+        } else {
+            System.out.println("Envio no encontrado");
+        }
+
+        List<Envio> envios = this.envioService.listarTodo();
+        envios.forEach(System.out::println);
 
         return 0;
     }

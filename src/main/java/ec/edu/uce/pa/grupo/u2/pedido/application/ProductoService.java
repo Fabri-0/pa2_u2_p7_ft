@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Producto;
@@ -15,18 +16,31 @@ public class ProductoService {
     @Inject
     private ProductoRepository productoRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(Producto producto) {
         this.productoRepository.create(producto);
     }
 
+    // ===================== READ - JPA =====================
     public Optional<Producto> buscarPorId(Integer id) {
         return this.productoRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
+    public Optional<Producto> buscarPorNombre(String nombre) {
+        return this.productoRepository.readByName(nombre);
+    }
+
+    public List<Producto> listarTodo() {
+        return this.productoRepository.readAll();
+    }
+
+    // ==================== UPDATE - JPA ====================
     public void actualizar(Producto producto) {
         this.productoRepository.update(producto);
     }
 
+    // ==================== DELETE - JPA ====================
     public void eliminar(Integer id) {
         this.productoRepository.delete(id);
     }

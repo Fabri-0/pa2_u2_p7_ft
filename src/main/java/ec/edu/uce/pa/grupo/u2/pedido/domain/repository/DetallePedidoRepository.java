@@ -1,20 +1,27 @@
 package ec.edu.uce.pa.grupo.u2.pedido.domain.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
 
 public interface DetallePedidoRepository {
 
-    // Created
+    // ==================== CREATE - JPA ====================
     public void create(DetallePedido detallePedido);
 
-    //Read por id
+    // ===================== READ - JPA =====================
     public Optional<DetallePedido> read(Integer id);
 
-    // Update
+    // ===================== READ - JPQL ====================
+    public Optional<DetallePedido> readByCantidad(Integer cantidad);
+
+    public List<DetallePedido> readAll();
+
+    // ==================== UPDATE - JPA ====================
     public void update(DetallePedido detallePedido);
 
-    //Delete
+    // ==================== DELETE - JPA ====================
     public void delete(Integer id);
+
 }

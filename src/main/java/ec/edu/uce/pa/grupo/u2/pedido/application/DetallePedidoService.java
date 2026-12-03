@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
@@ -15,18 +16,31 @@ public class DetallePedidoService {
     @Inject
     private DetallePedidoRepository detallePedidoRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(DetallePedido detallePedido) {
         this.detallePedidoRepository.create(detallePedido);
     }
 
+    // ===================== READ - JPA =====================
     public Optional<DetallePedido> buscarPorId(Integer id) {
         return this.detallePedidoRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
+    public Optional<DetallePedido> buscarPorCantidad(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidad(cantidad);
+    }
+
+    public List<DetallePedido> listarTodo() {
+        return this.detallePedidoRepository.readAll();
+    }
+
+    // ==================== UPDATE - JPA ====================
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);
     }
 
+    // ==================== DELETE - JPA ====================
     public void eliminar(Integer id) {
         this.detallePedidoRepository.delete(id);
     }

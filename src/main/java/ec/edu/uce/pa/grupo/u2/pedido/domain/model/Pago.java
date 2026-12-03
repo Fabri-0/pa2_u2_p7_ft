@@ -1,6 +1,8 @@
 
 package ec.edu.uce.pa.grupo.u2.pedido.domain.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,7 +28,7 @@ public class Pago {
     private String metodoPago;
 
     @Column(name = "pago_fecha_pago") 
-    private String fechaPago;
+    private LocalDateTime fechaPago;
 
     @Column(name = "pago_estado") 
     private String estado;
@@ -56,11 +58,11 @@ public class Pago {
         this.metodoPago = metodoPago;
     }
 
-    public String getFechaPago() {
+    public LocalDateTime getFechaPago() {
         return fechaPago;
     }
 
-    public void setFechaPago(String fechaPago) {
+    public void setFechaPago(LocalDateTime fechaPago) {
         this.fechaPago = fechaPago;
     }
 

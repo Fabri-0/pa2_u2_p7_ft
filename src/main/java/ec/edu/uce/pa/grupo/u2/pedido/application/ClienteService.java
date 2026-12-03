@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
@@ -15,18 +16,31 @@ public class ClienteService {
     @Inject
     private ClienteRepository clienteRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(Cliente cliente) {
         this.clienteRepository.create(cliente);
     }
 
+    // ===================== READ - JPA =====================
     public Optional<Cliente> buscarPorId(Integer id) {
         return this.clienteRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
+    public Optional<Cliente> buscarPorEmail(String email) {
+        return this.clienteRepository.readByEmail(email);
+    }
+
+    public List<Cliente> listarTodo() {
+        return this.clienteRepository.readAll();
+    }
+
+    // ==================== UPDATE - JPA ====================
     public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);
     }
 
+    // ==================== DELETE - JPA ====================
     public void eliminar(Integer id) {
         this.clienteRepository.delete(id);
     }

@@ -45,7 +45,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public List<Pedido> readAll() {
-        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Vehiculo p", Pedido.class);
+        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class);
 
         return query.getResultList();
     }

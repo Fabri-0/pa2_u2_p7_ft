@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
@@ -15,18 +16,31 @@ public class EnvioService {
     @Inject
     private EnvioRepository envioRepository;
 
+    // ==================== CREATE - JPA ====================
     public void guardar(Envio envio) {
         this.envioRepository.create(envio);
     }
 
+    // ===================== READ - JPA =====================
     public Optional<Envio> buscarPorId(Integer id) {
         return this.envioRepository.read(id);
     }
 
+    // ==================== READ - JPQL =====================
+    public Optional<Envio> buscarPorNumeroGuia(String numeroGuia) {
+        return this.envioRepository.readByGuideNumber(numeroGuia);
+    }
+
+    public List<Envio> listarTodo() {
+        return this.envioRepository.readAll();
+    }
+
+    // ==================== UPDATE - JPA ====================
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);
     }
 
+    // ==================== DELETE - JPA ====================
     public void eliminar(Integer id) {
         this.envioRepository.delete(id);
     }

@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
@@ -7,29 +8,54 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
-@ApplicationScoped 
+@ApplicationScoped
 public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
 
-    @Inject 
+    @Inject
     private EntityManager entityManager;
 
+    // ==================== CREATE - JPA ====================
     @Override
     public void create(DetallePedido detallePedido) {
         this.entityManager.persist(detallePedido);
     }
 
+    // ===================== READ - JPA =====================
     @Override
     public Optional<DetallePedido> read(Integer id) {
         DetallePedido detallePedido = this.entityManager.find(DetallePedido.class, id);
         return Optional.ofNullable(detallePedido);
     }
 
+    // ==================== READ - JPQL =====================
+    @Override
+    public Optional<DetallePedido> readByCantidad(Integer cantidad) {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createQuery("SELECT d FROM DetallePedido d WHERE d.cantidad = :cantidad", DetallePedido.class);
+        query.setParameter("cantidad", cantidad);
+        DetallePedido detallePedido = null;
+        if (!query.getResultList().isEmpty()) {
+            detallePedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public List<DetallePedido> readAll() {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createQuery("SELECT d FROM DetallePedido d", DetallePedido.class);
+        return query.getResultList();
+    }
+
+    // ==================== UPDATE - JPA ====================
     @Override
     public void update(DetallePedido detallePedido) {
         this.entityManager.merge(detallePedido);
     }
 
+    // ==================== DELETE - JPA ====================
     @Override
     public void delete(Integer id) {
         Optional<DetallePedido> detallePedido = this.read(id);

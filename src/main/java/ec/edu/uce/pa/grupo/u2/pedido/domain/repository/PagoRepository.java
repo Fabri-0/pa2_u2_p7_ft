@@ -1,17 +1,27 @@
 package ec.edu.uce.pa.grupo.u2.pedido.domain.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pago;
 
 public interface PagoRepository {
 
+    // ==================== CREATE - JPA ====================
     public void create(Pago pago);
 
+    // ===================== READ - JPA =====================
     public Optional<Pago> read(Integer id);
 
+    // ===================== READ - JPQL ====================
+    public Optional<Pago> readByEstado(String estado);
+
+    public List<Pago> readAll();
+
+    // ==================== UPDATE - JPA ====================
     public void update(Pago pago);
 
+    // ==================== DELETE - JPA ====================
     public void delete(Integer id);
 
 }

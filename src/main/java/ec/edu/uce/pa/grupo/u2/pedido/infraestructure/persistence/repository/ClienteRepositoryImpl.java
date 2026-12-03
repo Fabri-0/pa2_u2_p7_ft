@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
@@ -7,6 +8,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -14,22 +16,46 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     @Inject
     private EntityManager entityManager;
 
+    // ==================== CREATE - JPA ====================
     @Override
     public void create(Cliente cliente) {
         this.entityManager.persist(cliente);
     }
 
+    // ===================== READ - JPA =====================
     @Override
     public Optional<Cliente> read(Integer id) {
         Cliente cliente = this.entityManager.find(Cliente.class, id);
         return Optional.ofNullable(cliente);
     }
 
+    // ==================== READ - JPQL =====================
+    @Override
+    public Optional<Cliente> readByEmail(String email) {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c WHERE c.email = :email", Cliente.class);
+        query.setParameter("email", email);
+        Cliente cliente = null;
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAll() {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c", Cliente.class);
+        return query.getResultList();
+    }
+
+    // ==================== UPDATE - JPA ====================
     @Override
     public void update(Cliente cliente) {
         this.entityManager.merge(cliente);
     }
 
+    // ==================== DELETE - JPA ====================
     @Override
     public void delete(Integer id) {
         Optional<Cliente> cliente = this.read(id);
