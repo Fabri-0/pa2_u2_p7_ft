@@ -1,6 +1,7 @@
 package ec.edu.uce.pa.grupo.u2;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.uce.pa.grupo.u2.pedido.application.ClienteService;
@@ -13,6 +14,7 @@ import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Cliente;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.DetallePedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Envio;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pago;
+import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Pedido;
 import ec.edu.uce.pa.grupo.u2.pedido.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -47,7 +49,21 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        /*
+        
+        Pedido pedido1 = new Pedido();
+        pedido1.setNumero("PED-001");
+        pedido1.setProducto("Laptop");
+        pedido1.setPrecio(850.00);
+        pedido1.setFecha(LocalDateTime.now());
+        this.pedidoService.guardar(pedido1);
+
+        Pedido pedido2 = new Pedido();
+        pedido2.setNumero("PED-002");
+        pedido2.setProducto("telefono");
+        pedido2.setPrecio(100.00);
+        pedido2.setFecha(LocalDateTime.now());
+        this.pedidoService.guardar(pedido2);
+
         Cliente cliente1 = new Cliente();
         cliente1.setNombre("Fabricio");
         cliente1.setApellido("Topon");
@@ -96,84 +112,27 @@ public class Main implements QuarkusApplication {
         envio.setCodigoPostal("170507");
         envio.setNumeroGuia("GUIA-12345");
         this.envioService.guardar(envio);
-        */
+        
 
-        // ================= CLIENTE - NAMED NATIVE QUERY ================
-        Optional<Cliente> clienteNamedNative1 = this.clienteService.buscarPorEmailNamedNative("fabricio@gmail.com");
-        if (clienteNamedNative1.isPresent()) {
-            System.out.println("Cliente encontrado: " + clienteNamedNative1.get());
+        // ==================== READ - CRITERIA ===================
+        Optional<Pedido> pedidoCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-001");
+        if (pedidoCriteria.isPresent()) {
+            System.out.println("Pedido encontrado (Criteria): " + pedidoCriteria.get());
         } else {
-            System.out.println("Cliente no encontrado");
+            System.out.println("Pedido no encontrado");
         }
 
-        Optional<Cliente> clienteNamedNative2 = this.clienteService.buscarPorApellidoNamedNative("Paucar");
-        if (clienteNamedNative2.isPresent()) {
-            System.out.println("Cliente encontrado: " + clienteNamedNative2.get());
-        } else {
-            System.out.println("Cliente no encontrado");
-        }
+        List<Pedido> pedidosFiltroCompleto = this.pedidoService.buscarTodoCriteria("PED-002", "telefono", 100.00);
+        pedidosFiltroCompleto.forEach(System.out::println);
 
-        // ================= DETALLE PEDIDO - NAMED NATIVE QUERY ================
-        Optional<DetallePedido> detalleNamedNative1 = this.detallePedidoService.buscarPorCantidadNamedNative(5);
-        if (detalleNamedNative1.isPresent()) {
-            System.out.println("DetallePedido encontrado: " + detalleNamedNative1.get());
-        } else {
-            System.out.println("DetallePedido no encontrado");
-        }
+        List<Pedido> pedidosUnaCondicion = this.pedidoService.buscarTodoCriteria("PED-002", null, null);
+        pedidosUnaCondicion.forEach(System.out::println);
 
-        Optional<DetallePedido> detalleNamedNative2 = this.detallePedidoService
-                .buscarPorPrecioUnitarioNamedNative(12.50);
-        if (detalleNamedNative2.isPresent()) {
-            System.out.println("DetallePedido encontrado: " + detalleNamedNative2.get());
-        } else {
-            System.out.println("DetallePedido no encontrado");
-        }
+        List<Pedido> pedidosDosCondiciones = this.pedidoService.buscarTodoCriteria("PED-002", "telefono", null);
+        pedidosDosCondiciones.forEach(System.out::println);
 
-        // ================= PRODUCTO - NAMED NATIVE QUERY ================
-        Optional<Producto> productoNamedNative1 = this.productoService
-                .buscarPorNombreNamedNative("Play Station 5 PRO");
-        if (productoNamedNative1.isPresent()) {
-            System.out.println("Producto encontrado: " + productoNamedNative1.get());
-        } else {
-            System.out.println("Producto no encontrado");
-        }
-
-        Optional<Producto> productoNamedNative2 = this.productoService.buscarPorStockNamedNative(10);
-        if (productoNamedNative2.isPresent()) {
-            System.out.println("Producto encontrado: " + productoNamedNative2.get());
-        } else {
-            System.out.println("Producto no encontrado");
-        }
-
-        // ================= PAGO - NAMED NATIVE QUERY ================
-        Optional<Pago> pagoNamedNative1 = this.pagoService.buscarPorEstadoNamedNative("Completado");
-        if (pagoNamedNative1.isPresent()) {
-            System.out.println("Pago encontrado: " + pagoNamedNative1.get());
-        } else {
-            System.out.println("Pago no encontrado");
-        }
-
-        Optional<Pago> pagoNamedNative2 = this.pagoService.buscarPorMetodoPagoNamedNative("Tarjeta de Crédito");
-        if (pagoNamedNative2.isPresent()) {
-            System.out.println("Pago encontrado: " + pagoNamedNative2.get());
-        } else {
-            System.out.println("Pago no encontrado");
-        }
-
-        // ================= ENVIO - NAMED NATIVE QUERY ================
-        Optional<Envio> envioNamedNative1 = this.envioService.buscarPorNumeroGuiaNamedNative("GUIA-12345");
-        if (envioNamedNative1.isPresent()) {
-            System.out.println("Envio encontrado: " + envioNamedNative1.get());
-        } else {
-            System.out.println("Envio no encontrado");
-        }
-
-        Optional<Envio> envioNamedNative2 = this.envioService.buscarPorCiudadNamedNative("Quito");
-        if (envioNamedNative2.isPresent()) {
-            System.out.println("Envio encontrado: " + envioNamedNative2.get());
-        } else {
-            System.out.println("Envio no encontrado");
-        }
+        List<Pedido> pedidosSinFiltro = this.pedidoService.buscarTodoCriteria(null, null, null);
+        pedidosSinFiltro.forEach(System.out::println);
 
         return 0;
     }

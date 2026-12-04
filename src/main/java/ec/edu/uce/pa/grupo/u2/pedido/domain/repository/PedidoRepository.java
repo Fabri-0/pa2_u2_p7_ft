@@ -33,6 +33,10 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Pedido> readByNumberCriteria(String numero);
+
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
 
     // ==================== UPDATE - JPA ====================
     public void update(Pedido pedido);
