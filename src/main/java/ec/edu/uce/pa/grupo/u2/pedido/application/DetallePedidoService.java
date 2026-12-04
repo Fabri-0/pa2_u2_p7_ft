@@ -53,6 +53,15 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readByPrecioUnitarioNamed(precioUnitario);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    public Optional<DetallePedido> buscarPorCantidadNamedNative(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidadNamedNative(cantidad);
+    }
+
+    public Optional<DetallePedido> buscarPorPrecioUnitarioNamedNative(Double precioUnitario) {
+        return this.detallePedidoRepository.readByPrecioUnitarioNamedNative(precioUnitario);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);

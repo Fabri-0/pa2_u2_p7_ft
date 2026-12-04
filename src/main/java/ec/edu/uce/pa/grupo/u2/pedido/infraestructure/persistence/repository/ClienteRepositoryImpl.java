@@ -93,6 +93,35 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         return Optional.ofNullable(cliente);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<Cliente> readByEmailNamedNative(String email) {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery(
+                "Cliente.buscarPorEmailNamedNative", Cliente.class);
+        miQuery.setParameter("email", email);
+
+        Cliente cliente = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            cliente = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByLastNameNamedNative(String apellido) {
+        TypedQuery<Cliente> miQuery = this.entityManager.createNamedQuery(
+                "Cliente.buscarPorApellidoNamedNative", Cliente.class);
+        miQuery.setParameter("apellido", apellido);
+
+        Cliente cliente = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            cliente = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(cliente);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Cliente cliente) {

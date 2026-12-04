@@ -93,6 +93,35 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return Optional.ofNullable(envio);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<Envio> readByGuideNumberNamedNative(String numeroGuia) {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery(
+                "Envio.buscarPorNumeroGuiaNamedNative", Envio.class);
+        miQuery.setParameter("numeroGuia", numeroGuia);
+
+        Envio envio = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            envio = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByCiudadNamedNative(String ciudad) {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery(
+                "Envio.buscarPorCiudadNamedNative", Envio.class);
+        miQuery.setParameter("ciudad", ciudad);
+
+        Envio envio = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            envio = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(envio);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Envio envio) {

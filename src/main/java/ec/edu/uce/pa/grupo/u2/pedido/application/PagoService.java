@@ -53,6 +53,15 @@ public class PagoService {
         return this.pagoRepository.readByMetodoPagoNamed(metodoPago);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    public Optional<Pago> buscarPorEstadoNamedNative(String estado) {
+        return this.pagoRepository.readByEstadoNamedNative(estado);
+    }
+
+    public Optional<Pago> buscarPorMetodoPagoNamedNative(String metodoPago) {
+        return this.pagoRepository.readByMetodoPagoNamedNative(metodoPago);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);

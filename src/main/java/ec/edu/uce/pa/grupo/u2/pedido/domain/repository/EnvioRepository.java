@@ -28,6 +28,11 @@ public interface EnvioRepository {
 
     public Optional<Envio> readByCiudadNamed(String ciudad);
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    public Optional<Envio> readByGuideNumberNamedNative(String numeroGuia);
+
+    public Optional<Envio> readByCiudadNamedNative(String ciudad);
+
     // ==================== UPDATE - JPA ====================
     public void update(Envio envio);
 

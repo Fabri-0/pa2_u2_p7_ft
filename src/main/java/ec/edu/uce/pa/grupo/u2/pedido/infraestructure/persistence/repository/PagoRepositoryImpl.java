@@ -93,6 +93,35 @@ public class PagoRepositoryImpl implements PagoRepository {
         return Optional.ofNullable(pago);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<Pago> readByEstadoNamedNative(String estado) {
+        TypedQuery<Pago> miQuery = this.entityManager.createNamedQuery(
+                "Pago.buscarPorEstadoNamedNative", Pago.class);
+        miQuery.setParameter("estado", estado);
+
+        Pago pago = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pago = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago) {
+        TypedQuery<Pago> miQuery = this.entityManager.createNamedQuery(
+                "Pago.buscarPorMetodoPagoNamedNative", Pago.class);
+        miQuery.setParameter("metodoPago", metodoPago);
+
+        Pago pago = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pago = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(pago);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Pago pago) {

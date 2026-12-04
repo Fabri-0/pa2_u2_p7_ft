@@ -95,6 +95,35 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
         return Optional.ofNullable(detallePedido);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<DetallePedido> readByCantidadNamedNative(Integer cantidad) {
+        TypedQuery<DetallePedido> miQuery = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorCantidadNamedNative", DetallePedido.class);
+        miQuery.setParameter("cantidad", cantidad);
+
+        DetallePedido detallePedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            detallePedido = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public Optional<DetallePedido> readByPrecioUnitarioNamedNative(Double precioUnitario) {
+        TypedQuery<DetallePedido> miQuery = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorPrecioUnitarioNamedNative", DetallePedido.class);
+        miQuery.setParameter("precioUnitario", precioUnitario);
+
+        DetallePedido detallePedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            detallePedido = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(detallePedido);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(DetallePedido detallePedido) {

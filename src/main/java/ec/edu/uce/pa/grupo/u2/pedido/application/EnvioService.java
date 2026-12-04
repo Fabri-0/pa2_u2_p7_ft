@@ -53,6 +53,15 @@ public class EnvioService {
         return this.envioRepository.readByCiudadNamed(ciudad);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    public Optional<Envio> buscarPorNumeroGuiaNamedNative(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberNamedNative(numeroGuia);
+    }
+
+    public Optional<Envio> buscarPorCiudadNamedNative(String ciudad) {
+        return this.envioRepository.readByCiudadNamedNative(ciudad);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);

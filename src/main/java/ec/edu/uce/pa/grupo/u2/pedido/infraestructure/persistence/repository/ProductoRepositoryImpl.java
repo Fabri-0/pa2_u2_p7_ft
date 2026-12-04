@@ -95,6 +95,35 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         return Optional.ofNullable(producto);
     }
 
+    // ================= READ - NAMED NATIVE QUERY ================
+    @Override
+    public Optional<Producto> readByNameNamedNative(String nombre) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery(
+                "Producto.buscarPorNombreNamedNative", Producto.class);
+        miQuery.setParameter("nombre", nombre);
+
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByStockNamedNative(Integer stock) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery(
+                "Producto.buscarPorStockNamedNative", Producto.class);
+        miQuery.setParameter("stock", stock);
+
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+
+        return Optional.ofNullable(producto);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Producto producto) {
