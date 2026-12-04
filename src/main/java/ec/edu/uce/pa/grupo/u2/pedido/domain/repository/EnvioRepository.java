@@ -33,6 +33,11 @@ public interface EnvioRepository {
 
     public Optional<Envio> readByCiudadNamedNative(String ciudad);
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Envio> readByGuideNumberCriteria(String numeroGuia);
+
+    public List<Envio> readAllFiltros(String numeroGuia, String ciudad, String direccion);
+
     // ==================== UPDATE - JPA ====================
     public void update(Envio envio);
 

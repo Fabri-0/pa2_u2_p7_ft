@@ -33,6 +33,11 @@ public interface PagoRepository {
 
     public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago);
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Pago> readByEstadoCriteria(String estado);
+
+    public List<Pago> readAllFiltros(String estado, String metodoPago, Double montoMinimo);
+
     // ==================== UPDATE - JPA ====================
     public void update(Pago pago);
 

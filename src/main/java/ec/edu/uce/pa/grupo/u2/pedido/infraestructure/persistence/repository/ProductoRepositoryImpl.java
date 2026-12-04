@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class ProductoRepositoryImpl implements ProductoRepository {
@@ -122,6 +127,53 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         }
 
         return Optional.ofNullable(producto);
+    }
+
+    // ==================== READ - CRITERIA ===================
+    @Override
+    public Optional<Producto> readByNameCriteria(String nombre) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Producto> myQuery = myBuilder.createQuery(Producto.class);
+        Root<Producto> entidad = myQuery.from(Producto.class);
+
+        Predicate condicion = myBuilder.equal(entidad.get("nombre"), nombre);
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery<Producto> query = this.entityManager.createQuery(myQuery);
+        Producto producto = null;
+        if (!query.getResultList().isEmpty()) {
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public List<Producto> readAllFiltros(String nombre, Double precioMinimo, Integer stockMinimo) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Producto> myQuery = myBuilder.createQuery(Producto.class);
+        Root<Producto> entidad = myQuery.from(Producto.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (nombre != null) {
+            Predicate condicionNombre = myBuilder.like(entidad.get("nombre"), "%" + nombre + "%");
+            condiciones.add(condicionNombre);
+        }
+
+        if (precioMinimo != null) {
+            Predicate condicionPrecio = myBuilder.greaterThanOrEqualTo(entidad.get("precio"), precioMinimo);
+            condiciones.add(condicionPrecio);
+        }
+
+        if (stockMinimo != null) {
+            Predicate condicionStock = myBuilder.greaterThanOrEqualTo(entidad.get("stock"), stockMinimo);
+            condiciones.add(condicionStock);
+        }
+
+        myQuery.select(entidad).where(condiciones.toArray(new Predicate[0]));
+
+        TypedQuery<Producto> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

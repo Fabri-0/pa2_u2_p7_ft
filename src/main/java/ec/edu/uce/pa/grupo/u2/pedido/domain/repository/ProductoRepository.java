@@ -33,6 +33,11 @@ public interface ProductoRepository {
 
     public Optional<Producto> readByStockNamedNative(Integer stock);
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Producto> readByNameCriteria(String nombre);
+
+    public List<Producto> readAllFiltros(String nombre, Double precioMinimo, Integer stockMinimo);
+
     // ==================== UPDATE - JPA ====================
     public void update(Producto producto);
 

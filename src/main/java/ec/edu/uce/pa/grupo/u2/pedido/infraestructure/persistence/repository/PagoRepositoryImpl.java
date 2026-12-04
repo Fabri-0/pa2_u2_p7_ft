@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class PagoRepositoryImpl implements PagoRepository {
@@ -120,6 +125,53 @@ public class PagoRepositoryImpl implements PagoRepository {
         }
 
         return Optional.ofNullable(pago);
+    }
+
+    // ==================== READ - CRITERIA ===================
+    @Override
+    public Optional<Pago> readByEstadoCriteria(String estado) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pago> myQuery = myBuilder.createQuery(Pago.class);
+        Root<Pago> entidad = myQuery.from(Pago.class);
+
+        Predicate condicion = myBuilder.equal(entidad.get("estado"), estado);
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery<Pago> query = this.entityManager.createQuery(myQuery);
+        Pago pago = null;
+        if (!query.getResultList().isEmpty()) {
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public List<Pago> readAllFiltros(String estado, String metodoPago, Double montoMinimo) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pago> myQuery = myBuilder.createQuery(Pago.class);
+        Root<Pago> entidad = myQuery.from(Pago.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (estado != null) {
+            Predicate condicionEstado = myBuilder.equal(entidad.get("estado"), estado);
+            condiciones.add(condicionEstado);
+        }
+
+        if (metodoPago != null) {
+            Predicate condicionMetodo = myBuilder.like(entidad.get("metodoPago"), "%" + metodoPago + "%");
+            condiciones.add(condicionMetodo);
+        }
+
+        if (montoMinimo != null) {
+            Predicate condicionMonto = myBuilder.greaterThanOrEqualTo(entidad.get("monto"), montoMinimo);
+            condiciones.add(condicionMonto);
+        }
+
+        myQuery.select(entidad).where(condiciones.toArray(new Predicate[0]));
+
+        TypedQuery<Pago> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

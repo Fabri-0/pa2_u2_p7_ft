@@ -49,7 +49,7 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        
+        /*
         Pedido pedido1 = new Pedido();
         pedido1.setNumero("PED-001");
         pedido1.setProducto("Laptop");
@@ -112,9 +112,9 @@ public class Main implements QuarkusApplication {
         envio.setCodigoPostal("170507");
         envio.setNumeroGuia("GUIA-12345");
         this.envioService.guardar(envio);
-        
+        */
 
-        // ==================== READ - CRITERIA ===================
+        // ================= PEDIDO - CRITERIA ================
         Optional<Pedido> pedidoCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-001");
         if (pedidoCriteria.isPresent()) {
             System.out.println("Pedido encontrado (Criteria): " + pedidoCriteria.get());
@@ -133,6 +133,107 @@ public class Main implements QuarkusApplication {
 
         List<Pedido> pedidosSinFiltro = this.pedidoService.buscarTodoCriteria(null, null, null);
         pedidosSinFiltro.forEach(System.out::println);
+
+        // ================= CLIENTE - CRITERIA ================
+        Optional<Cliente> clienteCriteria = this.clienteService.buscarPorEmailCriteria("fabricio@gmail.com");
+        if (clienteCriteria.isPresent()) {
+            System.out.println("Cliente encontrado (Criteria): " + clienteCriteria.get());
+        } else {
+            System.out.println("Cliente no encontrado");
+        }
+
+        List<Cliente> clientesFiltroCompleto = this.clienteService.buscarTodoCriteria("Fabricio", "Topon",
+                "fabricio@gmail.com");
+        clientesFiltroCompleto.forEach(System.out::println);
+
+        List<Cliente> clientesUnaCondicion = this.clienteService.buscarTodoCriteria(null, "Topon", null);
+        clientesUnaCondicion.forEach(System.out::println);
+
+        List<Cliente> clientesDosCondiciones = this.clienteService.buscarTodoCriteria("Fabricio", "Topon", null);
+        clientesDosCondiciones.forEach(System.out::println);
+
+        List<Cliente> clientesSinFiltro = this.clienteService.buscarTodoCriteria(null, null, null);
+        clientesSinFiltro.forEach(System.out::println);
+
+        // ================= DETALLE PEDIDO - CRITERIA ================
+        Optional<DetallePedido> detalleCriteria = this.detallePedidoService.buscarPorCantidadCriteria(5);
+        if (detalleCriteria.isPresent()) {
+            System.out.println("DetallePedido encontrado (Criteria): " + detalleCriteria.get());
+        } else {
+            System.out.println("DetallePedido no encontrado");
+        }
+
+        List<DetallePedido> detallesFiltroCompleto = this.detallePedidoService.buscarTodoCriteria(5, 10.00, 2.00);
+        detallesFiltroCompleto.forEach(System.out::println);
+
+        List<DetallePedido> detallesUnaCondicion = this.detallePedidoService.buscarTodoCriteria(5, null, null);
+        detallesUnaCondicion.forEach(System.out::println);
+
+        List<DetallePedido> detallesDosCondiciones = this.detallePedidoService.buscarTodoCriteria(5, 10.00, null);
+        detallesDosCondiciones.forEach(System.out::println);
+
+        List<DetallePedido> detallesSinFiltro = this.detallePedidoService.buscarTodoCriteria(null, null, null);
+        detallesSinFiltro.forEach(System.out::println);
+
+        // ================= PRODUCTO - CRITERIA ================
+        Optional<Producto> productoCriteria = this.productoService.buscarPorNombreCriteria("Play Station 5 PRO");
+        if (productoCriteria.isPresent()) {
+            System.out.println("Producto encontrado (Criteria): " + productoCriteria.get());
+        } else {
+            System.out.println("Producto no encontrado");
+        }
+
+        List<Producto> productosFiltroCompleto = this.productoService.buscarTodoCriteria("Play Station", 1000.0, 5);
+        productosFiltroCompleto.forEach(System.out::println);
+
+        List<Producto> productosUnaCondicion = this.productoService.buscarTodoCriteria("Play", null, null);
+        productosUnaCondicion.forEach(System.out::println);
+
+        List<Producto> productosDosCondiciones = this.productoService.buscarTodoCriteria("Play", 1000.0, null);
+        productosDosCondiciones.forEach(System.out::println);
+
+        List<Producto> productosSinFiltro = this.productoService.buscarTodoCriteria(null, null, null);
+        productosSinFiltro.forEach(System.out::println);
+
+        // ================= PAGO - CRITERIA ================
+        Optional<Pago> pagoCriteria = this.pagoService.buscarPorEstadoCriteria("Completado");
+        if (pagoCriteria.isPresent()) {
+            System.out.println("Pago encontrado (Criteria): " + pagoCriteria.get());
+        } else {
+            System.out.println("Pago no encontrado");
+        }
+
+        List<Pago> pagosFiltroCompleto = this.pagoService.buscarTodoCriteria("Completado", "Tarjeta", 100.0);
+        pagosFiltroCompleto.forEach(System.out::println);
+
+        List<Pago> pagosUnaCondicion = this.pagoService.buscarTodoCriteria("Completado", null, null);
+        pagosUnaCondicion.forEach(System.out::println);
+
+        List<Pago> pagosDosCondiciones = this.pagoService.buscarTodoCriteria("Completado", "Tarjeta", null);
+        pagosDosCondiciones.forEach(System.out::println);
+
+        List<Pago> pagosSinFiltro = this.pagoService.buscarTodoCriteria(null, null, null);
+        pagosSinFiltro.forEach(System.out::println);
+
+        // ================= ENVIO - CRITERIA ================
+        Optional<Envio> envioCriteria = this.envioService.buscarPorNumeroGuiaCriteria("GUIA-12345");
+        if (envioCriteria.isPresent()) {
+            System.out.println("Envio encontrado (Criteria): " + envioCriteria.get());
+        } else {
+            System.out.println("Envio no encontrado");
+        }
+
+        List<Envio> enviosFiltroCompleto = this.envioService.buscarTodoCriteria("GUIA-12345", "Quito", "Amazonas");
+        enviosFiltroCompleto.forEach(System.out::println);
+
+        List<Envio> enviosUnaCondicion = this.envioService.buscarTodoCriteria(null, "Quito", null);
+        enviosUnaCondicion.forEach(System.out::println);
+
+        List<Envio> enviosDosCondiciones = this.envioService.buscarTodoCriteria("GUIA-12345", "Quito", null);
+        enviosDosCondiciones.forEach(System.out::println);
+
+        List<Envio> enviosSinFiltro = this.envioService.buscarTodoCriteria(null, null, null);
+        enviosSinFiltro.forEach(System.out::println);
 
         return 0;
     }

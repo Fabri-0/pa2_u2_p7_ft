@@ -62,6 +62,15 @@ public class ClienteService {
         return this.clienteRepository.readByLastNameNamedNative(apellido);
     }
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Cliente> buscarPorEmailCriteria(String email) {
+        return this.clienteRepository.readByEmailCriteria(email);
+    }
+
+    public List<Cliente> buscarTodoCriteria(String nombre, String apellido, String email) {
+        return this.clienteRepository.readAllFiltros(nombre, apellido, email);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);

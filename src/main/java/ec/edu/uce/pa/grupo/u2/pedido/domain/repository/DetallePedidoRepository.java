@@ -33,6 +33,11 @@ public interface DetallePedidoRepository {
 
     public Optional<DetallePedido> readByPrecioUnitarioNamedNative(Double precioUnitario);
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<DetallePedido> readByCantidadCriteria(Integer cantidad);
+
+    public List<DetallePedido> readAllFiltros(Integer cantidadMinima, Double precioMinimo, Double descuentoMinimo);
+
     // ==================== UPDATE - JPA ====================
     public void update(DetallePedido detallePedido);
 

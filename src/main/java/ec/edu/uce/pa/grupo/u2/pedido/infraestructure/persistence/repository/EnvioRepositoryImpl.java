@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class EnvioRepositoryImpl implements EnvioRepository {
@@ -120,6 +125,53 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         }
 
         return Optional.ofNullable(envio);
+    }
+
+    // ==================== READ - CRITERIA ===================
+    @Override
+    public Optional<Envio> readByGuideNumberCriteria(String numeroGuia) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Envio> myQuery = myBuilder.createQuery(Envio.class);
+        Root<Envio> entidad = myQuery.from(Envio.class);
+
+        Predicate condicion = myBuilder.equal(entidad.get("numeroGuia"), numeroGuia);
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery<Envio> query = this.entityManager.createQuery(myQuery);
+        Envio envio = null;
+        if (!query.getResultList().isEmpty()) {
+            envio = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public List<Envio> readAllFiltros(String numeroGuia, String ciudad, String direccion) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Envio> myQuery = myBuilder.createQuery(Envio.class);
+        Root<Envio> entidad = myQuery.from(Envio.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (numeroGuia != null) {
+            Predicate condicionGuia = myBuilder.equal(entidad.get("numeroGuia"), numeroGuia);
+            condiciones.add(condicionGuia);
+        }
+
+        if (ciudad != null) {
+            Predicate condicionCiudad = myBuilder.equal(entidad.get("ciudad"), ciudad);
+            condiciones.add(condicionCiudad);
+        }
+
+        if (direccion != null) {
+            Predicate condicionDireccion = myBuilder.like(entidad.get("direccion"), "%" + direccion + "%");
+            condiciones.add(condicionDireccion);
+        }
+
+        myQuery.select(entidad).where(condiciones.toArray(new Predicate[0]));
+
+        TypedQuery<Envio> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

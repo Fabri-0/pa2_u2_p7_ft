@@ -62,6 +62,15 @@ public class EnvioService {
         return this.envioRepository.readByCiudadNamedNative(ciudad);
     }
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Envio> buscarPorNumeroGuiaCriteria(String numeroGuia) {
+        return this.envioRepository.readByGuideNumberCriteria(numeroGuia);
+    }
+
+    public List<Envio> buscarTodoCriteria(String numeroGuia, String ciudad, String direccion) {
+        return this.envioRepository.readAllFiltros(numeroGuia, ciudad, direccion);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Envio envio) {
         this.envioRepository.update(envio);

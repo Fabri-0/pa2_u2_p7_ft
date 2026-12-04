@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.grupo.u2.pedido.infraestructure.persistence.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -120,6 +125,53 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         }
 
         return Optional.ofNullable(cliente);
+    }
+
+    // ==================== READ - CRITERIA ===================
+    @Override
+    public Optional<Cliente> readByEmailCriteria(String email) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Cliente> myQuery = myBuilder.createQuery(Cliente.class);
+        Root<Cliente> entidad = myQuery.from(Cliente.class);
+
+        Predicate condicion = myBuilder.equal(entidad.get("email"), email);
+        myQuery.select(entidad).where(condicion);
+
+        TypedQuery<Cliente> query = this.entityManager.createQuery(myQuery);
+        Cliente cliente = null;
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public List<Cliente> readAllFiltros(String nombre, String apellido, String email) {
+        CriteriaBuilder myBuilder = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Cliente> myQuery = myBuilder.createQuery(Cliente.class);
+        Root<Cliente> entidad = myQuery.from(Cliente.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (nombre != null) {
+            Predicate condicionNombre = myBuilder.like(entidad.get("nombre"), "%" + nombre + "%");
+            condiciones.add(condicionNombre);
+        }
+
+        if (apellido != null) {
+            Predicate condicionApellido = myBuilder.like(entidad.get("apellido"), "%" + apellido + "%");
+            condiciones.add(condicionApellido);
+        }
+
+        if (email != null) {
+            Predicate condicionEmail = myBuilder.equal(entidad.get("email"), email);
+            condiciones.add(condicionEmail);
+        }
+
+        myQuery.select(entidad).where(condiciones.toArray(new Predicate[0]));
+
+        TypedQuery<Cliente> query = this.entityManager.createQuery(myQuery);
+        return query.getResultList();
     }
 
     // ==================== UPDATE - JPA ====================

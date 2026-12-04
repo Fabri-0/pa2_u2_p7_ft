@@ -62,6 +62,15 @@ public class PagoService {
         return this.pagoRepository.readByMetodoPagoNamedNative(metodoPago);
     }
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Pago> buscarPorEstadoCriteria(String estado) {
+        return this.pagoRepository.readByEstadoCriteria(estado);
+    }
+
+    public List<Pago> buscarTodoCriteria(String estado, String metodoPago, Double montoMinimo) {
+        return this.pagoRepository.readAllFiltros(estado, metodoPago, montoMinimo);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Pago pago) {
         this.pagoRepository.update(pago);

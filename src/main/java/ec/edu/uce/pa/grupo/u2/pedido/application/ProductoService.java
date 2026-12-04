@@ -62,6 +62,15 @@ public class ProductoService {
         return this.productoRepository.readByStockNamedNative(stock);
     }
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<Producto> buscarPorNombreCriteria(String nombre) {
+        return this.productoRepository.readByNameCriteria(nombre);
+    }
+
+    public List<Producto> buscarTodoCriteria(String nombre, Double precioMinimo, Integer stockMinimo) {
+        return this.productoRepository.readAllFiltros(nombre, precioMinimo, stockMinimo);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Producto producto) {
         this.productoRepository.update(producto);

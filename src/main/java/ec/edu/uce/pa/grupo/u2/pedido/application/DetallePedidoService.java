@@ -62,6 +62,15 @@ public class DetallePedidoService {
         return this.detallePedidoRepository.readByPrecioUnitarioNamedNative(precioUnitario);
     }
 
+    // ==================== READ - CRITERIA ===================
+    public Optional<DetallePedido> buscarPorCantidadCriteria(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidadCriteria(cantidad);
+    }
+
+    public List<DetallePedido> buscarTodoCriteria(Integer cantidadMinima, Double precioMinimo, Double descuentoMinimo) {
+        return this.detallePedidoRepository.readAllFiltros(cantidadMinima, precioMinimo, descuentoMinimo);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(DetallePedido detallePedido) {
         this.detallePedidoRepository.update(detallePedido);
