@@ -70,6 +70,31 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
         return (List<DetallePedido>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<DetallePedido> readByCantidadNamed(Integer cantidad) {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createNamedQuery("DetallePedido.buscarPorCantidad", DetallePedido.class);
+        query.setParameter("cantidad", cantidad);
+        DetallePedido detallePedido = null;
+        if (!query.getResultList().isEmpty()) {
+            detallePedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
+    @Override
+    public Optional<DetallePedido> readByPrecioUnitarioNamed(Double precioUnitario) {
+        TypedQuery<DetallePedido> query = this.entityManager
+                .createNamedQuery("DetallePedido.buscarPorPrecioUnitario", DetallePedido.class);
+        query.setParameter("precioUnitario", precioUnitario);
+        DetallePedido detallePedido = null;
+        if (!query.getResultList().isEmpty()) {
+            detallePedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(detallePedido);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(DetallePedido detallePedido) {

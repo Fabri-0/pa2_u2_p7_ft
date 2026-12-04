@@ -23,6 +23,11 @@ public interface ProductoRepository {
 
     public List<Producto> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Producto> readByNameNamed(String nombre);
+
+    public Optional<Producto> readByStockNamed(Integer stock);
+
     // ==================== UPDATE - JPA ====================
     public void update(Producto producto);
 

@@ -70,6 +70,29 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return (List<Envio>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<Envio> readByGuideNumberNamed(String numeroGuia) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorNumeroGuia", Envio.class);
+        query.setParameter("numeroGuia", numeroGuia);
+        Envio envio = null;
+        if (!query.getResultList().isEmpty()) {
+            envio = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByCiudadNamed(String ciudad) {
+        TypedQuery<Envio> query = this.entityManager.createNamedQuery("Envio.buscarPorCiudad", Envio.class);
+        query.setParameter("ciudad", ciudad);
+        Envio envio = null;
+        if (!query.getResultList().isEmpty()) {
+            envio = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Envio envio) {

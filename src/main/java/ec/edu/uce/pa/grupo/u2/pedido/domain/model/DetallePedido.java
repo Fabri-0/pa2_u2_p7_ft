@@ -6,9 +6,15 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
+@NamedQueries({
+    @NamedQuery(name = "DetallePedido.buscarPorCantidad", query = "SELECT d FROM DetallePedido d WHERE d.cantidad = :cantidad"),
+    @NamedQuery(name = "DetallePedido.buscarPorPrecioUnitario", query = "SELECT d FROM DetallePedido d WHERE d.precioUnitario = :precioUnitario")
+})
 @Entity 
 @Table(name = "detalles_pedido") 
 public class DetallePedido {

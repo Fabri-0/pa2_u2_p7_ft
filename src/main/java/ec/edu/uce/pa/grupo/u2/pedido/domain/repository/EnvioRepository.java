@@ -23,6 +23,11 @@ public interface EnvioRepository {
 
     public List<Envio> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Envio> readByGuideNumberNamed(String numeroGuia);
+
+    public Optional<Envio> readByCiudadNamed(String ciudad);
+
     // ==================== UPDATE - JPA ====================
     public void update(Envio envio);
 

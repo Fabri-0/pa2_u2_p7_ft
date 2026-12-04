@@ -23,6 +23,11 @@ public interface DetallePedidoRepository {
 
     public List<DetallePedido> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<DetallePedido> readByCantidadNamed(Integer cantidad);
+
+    public Optional<DetallePedido> readByPrecioUnitarioNamed(Double precioUnitario);
+
     // ==================== UPDATE - JPA ====================
     public void update(DetallePedido detallePedido);
 

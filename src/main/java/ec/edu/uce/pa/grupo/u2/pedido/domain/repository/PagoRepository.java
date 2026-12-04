@@ -23,6 +23,11 @@ public interface PagoRepository {
 
     public List<Pago> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Pago> readByEstadoNamed(String estado);
+
+    public Optional<Pago> readByMetodoPagoNamed(String metodoPago);
+
     // ==================== UPDATE - JPA ====================
     public void update(Pago pago);
 

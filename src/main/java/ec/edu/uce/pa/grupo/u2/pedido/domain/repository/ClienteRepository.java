@@ -23,6 +23,11 @@ public interface ClienteRepository {
 
     public List<Cliente> readAllNative();
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Cliente> readByEmailNamed(String email);
+
+    public Optional<Cliente> readByLastNameNamed(String apellido);
+
     // ==================== UPDATE - JPA ====================
     public void update(Cliente cliente);
 

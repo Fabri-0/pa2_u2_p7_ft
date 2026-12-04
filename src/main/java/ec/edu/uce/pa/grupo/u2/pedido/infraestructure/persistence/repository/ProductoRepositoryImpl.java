@@ -70,6 +70,31 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         return (List<Producto>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<Producto> readByNameNamed(String nombre) {
+        TypedQuery<Producto> query = this.entityManager
+                .createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        query.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!query.getResultList().isEmpty()) {
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByStockNamed(Integer stock) {
+        TypedQuery<Producto> query = this.entityManager
+                .createNamedQuery("Producto.buscarPorStock", Producto.class);
+        query.setParameter("stock", stock);
+        Producto producto = null;
+        if (!query.getResultList().isEmpty()) {
+            producto = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Producto producto) {

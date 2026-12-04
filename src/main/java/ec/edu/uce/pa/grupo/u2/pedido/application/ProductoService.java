@@ -44,6 +44,15 @@ public class ProductoService {
         return this.productoRepository.readAllNative();
     }
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Producto> buscarPorNombreNamed(String nombre) {
+        return this.productoRepository.readByNameNamed(nombre);
+    }
+
+    public Optional<Producto> buscarPorStockNamed(Integer stock) {
+        return this.productoRepository.readByStockNamed(stock);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Producto producto) {
         this.productoRepository.update(producto);

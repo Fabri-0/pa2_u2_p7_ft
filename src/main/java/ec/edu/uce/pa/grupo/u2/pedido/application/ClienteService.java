@@ -44,6 +44,15 @@ public class ClienteService {
         return this.clienteRepository.readAllNative();
     }
 
+    // ================= READ - NAMED QUERY ================
+    public Optional<Cliente> buscarPorEmailNamed(String email) {
+        return this.clienteRepository.readByEmailNamed(email);
+    }
+
+    public Optional<Cliente> buscarPorApellidoNamed(String apellido) {
+        return this.clienteRepository.readByLastNameNamed(apellido);
+    }
+
     // ==================== UPDATE - JPA ====================
     public void actualizar(Cliente cliente) {
         this.clienteRepository.update(cliente);

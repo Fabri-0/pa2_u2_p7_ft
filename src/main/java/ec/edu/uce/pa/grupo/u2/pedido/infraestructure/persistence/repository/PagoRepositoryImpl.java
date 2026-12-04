@@ -70,6 +70,29 @@ public class PagoRepositoryImpl implements PagoRepository {
         return (List<Pago>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<Pago> readByEstadoNamed(String estado) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorEstado", Pago.class);
+        query.setParameter("estado", estado);
+        Pago pago = null;
+        if (!query.getResultList().isEmpty()) {
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByMetodoPagoNamed(String metodoPago) {
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorMetodoPago", Pago.class);
+        query.setParameter("metodoPago", metodoPago);
+        Pago pago = null;
+        if (!query.getResultList().isEmpty()) {
+            pago = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Pago pago) {

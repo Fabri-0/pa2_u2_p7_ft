@@ -8,9 +8,15 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
+@NamedQueries({
+    @NamedQuery(name = "Pago.buscarPorEstado", query = "SELECT p FROM Pago p WHERE p.estado = :estado"),
+    @NamedQuery(name = "Pago.buscarPorMetodoPago", query = "SELECT p FROM Pago p WHERE p.metodoPago = :metodoPago")
+})
 @Entity 
 @Table(name = "pagos") 
 public class Pago {

@@ -70,6 +70,29 @@ public class ClienteRepositoryImpl implements ClienteRepository {
         return (List<Cliente>) myQuery.getResultList();
     }
 
+    // ================= READ - NAMED QUERY ================
+    @Override
+    public Optional<Cliente> readByEmailNamed(String email) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorEmail", Cliente.class);
+        query.setParameter("email", email);
+        Cliente cliente = null;
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
+    @Override
+    public Optional<Cliente> readByLastNameNamed(String apellido) {
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorApellido", Cliente.class);
+        query.setParameter("apellido", apellido);
+        Cliente cliente = null;
+        if (!query.getResultList().isEmpty()) {
+            cliente = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(cliente);
+    }
+
     // ==================== UPDATE - JPA ====================
     @Override
     public void update(Cliente cliente) {
